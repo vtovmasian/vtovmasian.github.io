@@ -213,13 +213,13 @@
     }
     factFor(v) {
       if (v === 1) return 'Natural 1. Critical failure: this fact has been retracted. Roll again?';
-      if (v === 20) return 'Natural 20! Critical success. Tell me you rolled it next time we talk.';
+      if (v === 20) return 'Natural 20! Critical success: Tell me you rolled it next time we talk.';
       if (v <= 4) return 'I learned to program by writing Minecraft plugins.';
       if (v <= 6) return 'I speak Armenian, English, French and Spanish, and I am slowly learning Mandarin.';
       if (v <= 8) return 'I play D&D most weeks. When I am not the DM, I am defending my nth druid to the party.';
-      if (v <= 10) return 'I keep fish and plants. Nature is the reason I got into biology.';
-      if (v <= 12) return 'I started out in a wet lab, building a DNA-computation model for molecular fingerprinting out of oligonucleotide aptamers. I know what the bench is like.';
-      if (v <= 14) return 'Something I believe firmly: a computational tool is only a hypothesis until a bench scientist has tried to break it.';
+      if (v <= 10) return 'Nature is the reason I got into biology and I love keeping fish and plants!';
+      if (v <= 12) return 'I started out in the wet-lab building a DNA-computation model for molecular fingerprinting out of oligonucleotide aptamers. I know what the bench is like.';
+      if (v <= 14) return 'Something I believe firmly: a computational tool is only a hypothesis until an experimentalist has tried to break it.';
       if (v <= 16) return 'I am named after Vahagn Vishapakagh, the Armenian god of fire and thunder who slew dragons. I mostly slay bugs.';
       return 'My favourite part of any project is the first conversation with the scientist who needs it.';
     }
