@@ -120,6 +120,32 @@
     }, function () {});
   });
 
+  /* ---------- bibtex toggle and copy ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.bib-toggle'), function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('aria-controls');
+      var box = id ? document.getElementById(id) : null;
+      if (!box) return;
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (expanded) box.setAttribute('hidden', '');
+      else box.removeAttribute('hidden');
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.bib-copy'), function (btn) {
+    var timer = null;
+    btn.addEventListener('click', function () {
+      var box = btn.closest('.bib-box');
+      var pre = box ? box.querySelector('pre') : null;
+      if (!pre || !navigator.clipboard) return;
+      navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
+        btn.textContent = 'Copied ✓';
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.textContent = 'Copy BibTeX'; }, 1800);
+      }, function () {});
+    });
+  });
+
   /* ---------- the d20 ---------- */
   class Die {
     constructor(canvas) { this.dieEl = canvas; this.buildDie(); }
