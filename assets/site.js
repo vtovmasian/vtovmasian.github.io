@@ -246,7 +246,7 @@
       if (v <= 10) return 'Nature is the reason I got into biology and I love keeping fish and plants!';
       if (v <= 12) return 'I started out in the wet-lab building a DNA-computation model for molecular fingerprinting out of oligonucleotide aptamers. I know what the bench is like.';
       if (v <= 14) return 'Something I believe firmly: a computational tool is only a hypothesis until an experimentalist has tried to break it.';
-      if (v <= 16) return 'I am named after Vahagn Vishapakagh, the Armenian god of fire and thunder who slew dragons. I mostly slay bugs.';
+      if (v <= 16) return 'I am happiest when a compiler pass and a wet-lab experiment agree on the first run.';
       return 'My favourite part of any project is the first conversation with the scientist who needs it.';
     }
   }
