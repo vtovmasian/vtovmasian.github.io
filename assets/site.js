@@ -121,22 +121,22 @@
   });
 
   /* ---------- bibtex toggle and copy ---------- */
-  Array.prototype.forEach.call(document.querySelectorAll('.bib-toggle'), function (btn) {
+  Array.prototype.forEach.call(document.querySelectorAll('.row-bib'), function (btn) {
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('aria-controls');
-      var box = id ? document.getElementById(id) : null;
-      if (!box) return;
+      var panel = id ? document.getElementById(id) : null;
+      if (!panel) return;
       var expanded = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-      if (expanded) box.setAttribute('hidden', '');
-      else box.removeAttribute('hidden');
+      if (expanded) panel.setAttribute('hidden', '');
+      else panel.removeAttribute('hidden');
     });
   });
   Array.prototype.forEach.call(document.querySelectorAll('.bib-copy'), function (btn) {
     var timer = null;
     btn.addEventListener('click', function () {
-      var box = btn.closest('.bib-box');
-      var pre = box ? box.querySelector('pre') : null;
+      var panel = btn.closest('.bib-panel');
+      var pre = panel ? panel.querySelector('pre') : null;
       if (!pre || !navigator.clipboard) return;
       navigator.clipboard.writeText(pre.textContent.trim()).then(function () {
         btn.textContent = 'Copied ✓';
