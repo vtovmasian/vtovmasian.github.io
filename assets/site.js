@@ -242,12 +242,12 @@
       if (v === 20) return 'Natural 20! Critical success: Tell me you rolled it next time we talk.';
       if (v <= 4) return 'I learned to program by writing Minecraft plugins.';
       if (v <= 6) return 'I speak Armenian, English, French and Spanish, and I am slowly learning Mandarin.';
-      if (v <= 8) return 'I play D&D most weeks. When I am not the DM, I am defending my nth druid to the party.';
-      if (v <= 10) return 'Nature is the reason I got into biology and I love keeping fish and plants!';
-      if (v <= 12) return 'I started out in the wet-lab building a DNA-computation model for molecular fingerprinting out of oligonucleotide aptamers. I know what the bench is like.';
-      if (v <= 14) return 'Something I believe firmly: a computational tool is only a hypothesis until an experimentalist has tried to break it.';
-      if (v <= 16) return 'I am happiest when a compiler pass and a wet-lab experiment agree on the first run.';
-      return 'My favourite part of any project is the first conversation with the scientist who needs it.';
+      if (v <= 8) return 'I play D&D most weeks. When I am not the DM, I like thinking of new character ideas and ending up picking a druid anyway.';
+      if (v <= 10) return 'Nature is the reason I got into biology and I love marine life and plants!';
+      if (v <= 12) return 'My first research experience was in the wet-lab working on an oligonucleotide aptamer-based molecular fingerprinting approach. It also doubles as DNA cryptography/computation!';
+      if (v <= 14) return 'Something I believe firmly: a computational model alone is incomplete until experimentation has validated it.';
+      if (v <= 16) return 'The origin of my name is Vahagn Vishapakagh, the old Armenian god of war and slayer of dragons. I mostly slay bugs.';
+      return 'My favourite part of any project is the first conversation with the person who needs it.';
     }
   }
   var dieBtn = document.querySelector('.die'), canvas = document.querySelector('.die canvas');
