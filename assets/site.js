@@ -5,26 +5,32 @@
   var paused = false;
   function motionOff() { return paused || reduceMq.matches; }
 
-  /* ---------- braid banner: a two-strand over-under ribbon that runs up the sides and across the top ---------- */
-  var GOLD = '#C9A75A', GREEN = '#1E3A2B';
+  /* ---------- braid frame: a two-strand over-under ribbon that loops around the whole page ---------- */
+  var GOLD = '#C9A75A', GREEN = '#1E3A2B', CREAM = '#F4EFE3';
+  var hero = document.querySelector('.hero'), foot = document.querySelector('footer'), svg = document.querySelector('.braid'), nav = document.querySelector('.nav');
   function f(x) { return x.toFixed(1); }
-  function drawBraid() {
-    var hero = document.querySelector('.hero'), svg = document.querySelector('.braid'), nav = document.querySelector('.nav');
-    if (!hero || !svg) return;
-    var W = hero.clientWidth, H = hero.clientHeight;
+  function drawBraid(W, H) {
     var small = W < 820, tiny = W < 480;
     var XL = tiny ? 14 : small ? 18 : 28, XR = W - XL, RC = tiny ? 30 : small ? 40 : 60;
-    var YT = nav.offsetTop + nav.offsetHeight + (small ? 18 : 16);
+    var gap = small ? 18 : 16;
+    // crosses just under the nav at the top, and just above the footer text at the bottom
+    var YT = nav.offsetTop + nav.offsetHeight + gap;
+    var footTop = foot.offsetTop, YB = footTop + foot.firstElementChild.offsetTop - gap - 8;
+    var PI = Math.PI;
     var segs = [
-      { k: 'line', a: [XL, H + 20], b: [XL, YT + RC] },
-      { k: 'arc', c: [XL + RC, YT + RC], a0: Math.PI, a1: 1.5 * Math.PI },
+      { k: 'line', a: [XL, YB - RC], b: [XL, YT + RC] },
+      { k: 'arc', c: [XL + RC, YT + RC], a0: PI, a1: 1.5 * PI },
       { k: 'line', a: [XL + RC, YT], b: [XR - RC, YT] },
-      { k: 'arc', c: [XR - RC, YT + RC], a0: 1.5 * Math.PI, a1: 2 * Math.PI },
-      { k: 'line', a: [XR, YT + RC], b: [XR, H + 20] }
+      { k: 'arc', c: [XR - RC, YT + RC], a0: 1.5 * PI, a1: 2 * PI },
+      { k: 'line', a: [XR, YT + RC], b: [XR, YB - RC] },
+      { k: 'arc', c: [XR - RC, YB - RC], a0: 0, a1: 0.5 * PI },
+      { k: 'line', a: [XR - RC, YB], b: [XL + RC, YB] },
+      { k: 'arc', c: [XL + RC, YB - RC], a0: 0.5 * PI, a1: PI }
     ];
     var lens = segs.map(function (g) { return g.k === 'line' ? Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]) : RC * (g.a1 - g.a0); });
     var L = lens.reduce(function (a, b) { return a + b; }, 0);
     function at(u) {
+      u = (u + L) % L;
       for (var i = 0; i < segs.length; i++) {
         var g = segs[i], l = lens[i];
         if (u <= l || i === segs.length - 1) {
@@ -42,38 +48,51 @@
     var RO = tiny ? 3.4 : small ? 3.8 : 4.4, RI = tiny ? 1.5 : small ? 1.7 : 2.0, PER = tiny ? 19 : small ? 21 : 26;
     var out = [];
     [-EDGE, EDGE].forEach(function (o) {
-      var n = Math.max(120, Math.round(L / 8)), pts = [];
-      for (var i = 0; i <= n; i++) { var p = at(L * i / n); pts.push(f(p[0] + p[2] * o) + ' ' + f(p[1] + p[3] * o)); }
-      out.push('<path d="M' + pts.join(' L') + '" fill="none" stroke="' + GOLD + '" stroke-width="1.1"/>');
+      var n = Math.round(L / 6), pts = [];
+      for (var i = 0; i < n; i++) { var p = at(L * i / n); pts.push(f(p[0] + p[2] * o) + ' ' + f(p[1] + p[3] * o)); }
+      out.push('<path d="M' + pts.join(' L') + ' Z" fill="none" stroke="' + GOLD + '" stroke-width="1.1"/>');
     });
+    // a whole number of periods, so the weave meets itself cleanly
     var periods = Math.round(L / PER), Pd = L / periods, under = [], over = [];
-    for (var k = 0; k * Pd / 2 <= L + 0.01; k++) {
-      var a = Math.max(0, k * Pd / 2 - Pd / 4), b = Math.min(L, k * Pd / 2 + Pd / 4);
+    for (var k = 0; k < periods * 2; k++) {
       [1, -1].forEach(function (sgn) {
         var ps = [];
         for (var i = 0; i <= 6; i++) {
-          var u = a + (b - a) * i / 6, p = at(u), o = sgn * AMP * Math.sin(2 * Math.PI * u / Pd);
+          var u = k * Pd / 2 - Pd / 4 + Pd / 2 * i / 6, p = at(u), o = sgn * AMP * Math.sin(2 * PI * u / Pd);
           ps.push(f(p[0] + p[2] * o) + ' ' + f(p[1] + p[3] * o));
         }
-        var d = 'M' + ps.join(' L');
-        var piece = '<path d="' + d + '" fill="none" stroke="' + GOLD + '" stroke-width="' + RO + '" stroke-linejoin="round"/>' +
-                    '<path d="' + d + '" fill="none" stroke="' + GREEN + '" stroke-width="' + RI + '" stroke-linejoin="round"/>';
-        ((sgn === 1) === (k % 2 === 0) ? over : under).push(piece);
+        ((sgn === 1) === (k % 2 === 0) ? over : under).push('M' + ps.join(' L'));
       });
     }
+    function strands(list) {
+      var d = list.join('');
+      return '<path d="' + d + '" fill="none" stroke="' + GOLD + '" stroke-width="' + RO + '" stroke-linejoin="round"/>' +
+             '<path d="' + d + '" fill="none" stroke="url(#braid-core)" stroke-width="' + RI + '" stroke-linejoin="round"/>';
+    }
+    // the core of each strand takes the colour of whatever it runs over: green, cream, green
+    var y1 = hero.offsetHeight / H, y2 = footTop / H;
+    var core = '<defs><linearGradient id="braid-core" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + H + '">' +
+      [[0, GREEN], [y1, GREEN], [y1, CREAM], [y2, CREAM], [y2, GREEN], [1, GREEN]].map(function (s) {
+        return '<stop offset="' + s[0].toFixed(5) + '" stop-color="' + s[1] + '"/>';
+      }).join('') + '</linearGradient></defs>';
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    svg.innerHTML = out.join('') + under.join('') + over.join('');
+    svg.innerHTML = core + out.join('') + strands(under) + strands(over);
   }
-  var lastW = 0, lastH = 0;
-  function maybeBraid() {
-    var hero = document.querySelector('.hero');
-    if (!hero) return;
-    if (hero.clientWidth !== lastW || hero.clientHeight !== lastH) { lastW = hero.clientWidth; lastH = hero.clientHeight; drawBraid(); }
+  if (hero && foot && svg && nav) {
+    var lastKey = '';
+    var maybeBraid = function () {
+      var W = document.body.clientWidth, H = document.body.clientHeight;
+      var key = [W, H, hero.offsetHeight, foot.offsetTop].join();
+      if (key !== lastKey) { lastKey = key; drawBraid(W, H); }
+    };
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(maybeBraid);
+      [document.body, hero, foot].forEach(function (el) { ro.observe(el); });
+    }
+    window.addEventListener('resize', maybeBraid);
+    if (document.fonts) document.fonts.ready.then(function () { lastKey = ''; maybeBraid(); });
+    maybeBraid();
   }
-  if (window.ResizeObserver) new ResizeObserver(maybeBraid).observe(document.querySelector('.hero'));
-  window.addEventListener('resize', maybeBraid);
-  if (document.fonts) document.fonts.ready.then(function () { lastW = 0; maybeBraid(); });
-  maybeBraid();
 
   /* ---------- typed headline ---------- */
   var typedEl = document.querySelector('.typed-text');
@@ -288,6 +307,11 @@
       var total = segs.reduce(function (t, g) { return t + g.d; }, 0), SETTLE = 0.32, DECODE = 0.7;
       var wobAx = segs[segs.length - 1].a, t0 = performance.now(), fr = 0, landed = false;
       var smooth = function (x) { return x * x * (3 - 2 * x); };
+      // hold the fact's final height while it scrambles, so the footer and braid stay still
+      textEl.textContent = fact;
+      textEl.style.height = textEl.offsetHeight + 'px';
+      // on phones the die is centred, so start it just inside the canvas instead of cut off at the edge
+      var travel = window.matchMedia('(max-width: 820px)').matches ? 70 : 120;
       textEl.textContent = die.scramble(fact, 0);
       var tick = function (now) {
         var t = (now - t0) / 1000, R, lift = 0, dx;
@@ -298,7 +322,7 @@
           if (g.k === 'fall') lift = g.h * (1 - fl * fl);
           else if (g.k === 'hop') lift = 4 * g.h * fl * (1 - fl);
           else lift = 5 * Math.sin(Math.PI * fl);
-          dx = -120 * Math.pow(1 - t / total, 1.6);
+          dx = -travel * Math.pow(1 - t / total, 1.6);
         } else {
           var w = Math.min(1, (t - total) / SETTLE);
           R = die.axisAngle(wobAx, 0.09 * Math.sin(w * Math.PI * 2.5) * (1 - w));
@@ -317,7 +341,7 @@
           if (fr % 2 === 0) textEl.textContent = die.scramble(fact, Math.floor(d * fact.length));
           requestAnimationFrame(tick);
         } else {
-          textEl.textContent = fact; lastFace = final; rolling = false;
+          textEl.textContent = fact; textEl.style.height = ''; lastFace = final; rolling = false;
           liveEl.textContent = 'You rolled ' + final + '. ' + fact;
         }
       };

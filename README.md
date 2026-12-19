@@ -8,7 +8,7 @@ Plain HTML, CSS and JavaScript. No build step and no dependencies.
 |---|---|
 | `index.html` | The homepage. Edit text here. |
 | `assets/site.css` | All styling. Colours are CSS variables at the top. |
-| `assets/site.js` | The braid banner, typed headline, bio toggle and the d20. Dice facts are in `factFor()`. |
+| `assets/site.js` | The braid frame around the page, typed headline, bio toggle and the d20. Dice facts are in `factFor()`. |
 | `assets/vahagn_tovmasian_cv.pdf` | Your academic CV PDF, linked from the navbar, hero, and CV section. |
 | `assets/headshot.jpg` | Your photo. See the comment in `index.html` next to "Headshot". |
 | `projects/` | HTML artifacts and explainers. One folder per project, listed in `projects/index.html`. |
