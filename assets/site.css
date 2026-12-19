@@ -52,6 +52,7 @@ h1 > span { display: block; }
 .lede { margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.5; color: var(--soft); }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; min-height: 48px; padding: 0 24px; font-weight: 600; font-size: 15px; text-decoration: none; border-radius: 2px; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+.actions .btn { min-width: 220px; justify-content: center; }
 .btn:hover { transform: translateY(-2px); }
 .btn-gold { background: var(--gold); color: var(--green); }
 .btn-gold:hover { color: var(--green); background: var(--gold-light); }
@@ -68,7 +69,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 64px var(--pad) 0; display: f
 section { scroll-margin-top: 24px; }
 h2 { margin: 0 0 20px; font-family: var(--serif); font-weight: 400; font-size: 34px; color: var(--green); }
 h2 .mark { color: var(--brass); font-family: var(--armenian); font-size: 26px; margin-right: 12px; }
-.prose { max-width: 760px; display: flex; flex-direction: column; gap: 16px; font-family: var(--serif); font-size: 20px; line-height: 1.6; }
+.prose { display: flex; flex-direction: column; gap: 16px; font-family: var(--serif); font-size: 20px; line-height: 1.6; }
 .prose p { margin: 0; }
 
 .work { border-top: 1.5px solid var(--green); }
